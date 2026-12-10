@@ -81,13 +81,13 @@
     if (!ids.length) o += '<p class="tb-e">No objects yet.</p>';
     o += '<div class="hp">';
     ids.forEach(function (id) {
-      var ob = s.h[id], po = p && p.h[id], isNew = !po, inner = '';
+      var ob = s.h[id], po = p && p.h[id], isNew = !po, inner = '', nx = R[i + 1] && R[i + 1].h[id], gone = ob.g && !(nx && !nx.g);
       if (ob.a) {
         inner = '<div class="ar">' + ob.a.map(function (v, k) { var pv = po && po.a ? po.a[k] : undefined, chg = po && po.a ? pv !== v : false; return '<div class="ac' + (chg ? ' chg' : '') + '"><i>' + k + '</i>' + val(v) + '</div>'; }).join('') + (ob.more ? '<div class="ac"><i>…</i>+' + ob.more + ' more</div>' : '') + '</div>';
         if (!ob.a.length) inner = '<p class="tb-e">no elements</p>';
       } else if (ob.f) inner = fieldRows(ob.f, po && po.f, 'obj');
       else inner = '<p class="tb-e">a library object</p>';
-      o += '<div class="ob c' + ((id - 1) % NCOL) + (ob.g ? ' gone' : '') + (isNew && !ob.g ? ' new' : '') + '" data-id="' + id + '"><div class="oh"><i></i><b>#' + id + '</b> <span>' + esc(ob.c) + '</span>' + (ob.g ? '<em>no references left, so it is eligible for garbage collection</em>' : '') + '</div>' + inner + '</div>';
+      o += '<div class="ob c' + ((id - 1) % NCOL) + (gone ? ' gone' : '') + (isNew && !gone ? ' new' : '') + '" data-id="' + id + '"><div class="oh"><i></i><b>#' + id + '</b> <span>' + esc(ob.c) + '</span>' + (gone ? '<em>no references left, so it is eligible for garbage collection</em>' : '') + '</div>' + inner + '</div>';
     });
     o += '</div></section>';
     /* statics */

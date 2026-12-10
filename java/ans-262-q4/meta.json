@@ -1,0 +1,1 @@
+{ "title": "Summer 2026 Q4", "main": "Test", "show": ["Test.java"], "expect": "Rafiq checked in at the staff room\nRafiq is teaching a class\nKarim checked in at the security post\nKarim is patrolling the campus\nNasrin checked in at the staff room\nNasrin is teaching a class\n" }

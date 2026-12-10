@@ -1,0 +1,1 @@
+{ "title": "Default values, and the null trap in an array of objects", "main": "Defaults", "exception": true, "note": "new int[3] holds zeros. new Student[2] holds two nulls, not two students. Using a null element throws NullPointerException." }

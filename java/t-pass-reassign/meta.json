@@ -1,0 +1,1 @@
+{ "title": "Changing the object works; pointing the parameter somewhere else does not", "main": "Main", "note": "bump changes the shared object. replace only moves its own copy of the arrow to a new object, so the caller’s c is untouched." }

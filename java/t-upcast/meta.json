@@ -1,0 +1,1 @@
+{ "title": "Upcasting: methods follow the object, variables follow the reference type", "main": "UpcastingDemo", "note": "p.print() runs Child’s method because the object is a Child. But p.x is 5, because variables are not overridden: the reference type Parent decides which x you get." }

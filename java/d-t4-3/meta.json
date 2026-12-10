@@ -1,0 +1,1 @@
+{"title":"Drill 4.3: constructors in a family, and an overridden method called too early","main":"Main","note":"Inheritance and initialisation together. Watch what show() prints when the PARENT constructor calls it: the child’s field has not been given its value yet."}

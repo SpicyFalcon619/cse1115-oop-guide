@@ -1,0 +1,1 @@
+{ "title": "Summer 2026 Q1", "main": "Game", "show": ["Game.java"], "expect": "Player 1 attacked! Enemy health: 160\nPlayer 2 attacked! Enemy health: 130\nPlayer 3 attacked! Enemy health: 70\nPlayer 4 attacked! Enemy health: 20\nPlayer 5 attacked! Enemy health: 0\nDemon has been defeated!\n" }

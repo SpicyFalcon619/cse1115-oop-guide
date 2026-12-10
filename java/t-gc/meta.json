@@ -1,0 +1,1 @@
+{ "title": "When an object becomes garbage", "main": "Gc", "note": "An object is eligible for garbage collection when no variable refers to it any more. Rashid’s object loses its last arrow when accountR = accountK runs; Kashem’s loses its last arrow at the end." }

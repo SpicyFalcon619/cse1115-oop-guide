@@ -1,0 +1,1 @@
+{"title":"Drill 1.4: static block, instance block and constructor","main":"Main","note":"The shape of Spring 2026 Q3 and the practice sheet: one static block, an instance block and a constructor all changing a shared count and a per-object id. Two objects, a third name for the first, and static changed through an object."}

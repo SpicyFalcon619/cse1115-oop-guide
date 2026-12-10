@@ -1,0 +1,1 @@
+{ "title": "Summer 2024 Q1", "main": "Person", "show": ["Person.java"], "expect": "Prof. Albert Einstein\n" }

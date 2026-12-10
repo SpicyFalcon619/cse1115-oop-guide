@@ -1,0 +1,1 @@
+{ "title": "Spring 2024, Q3: instance block and this() with a static counter", "main": "Person", "note": "Exam question, Spring 2024 (241), Q3, 7.5 marks. The instance block prints 3 before the body of the constructor it is attached to; Person(int, String) first runs Person() through this()." }

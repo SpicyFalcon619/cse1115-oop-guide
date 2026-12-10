@@ -1,0 +1,1 @@
+{ "title": "Static block once, instance block every time", "main": "StudentStaticCounterDemo", "note": "The static block adds 2 once, when the class is first used. The instance block and the constructor run for every new Student, each adding to the shared cnt." }

@@ -1,0 +1,65 @@
+<article class="page" id="trace" data-title="Trace lab" data-group="Practice" data-skip="1" hidden>
+  <header class="hero"><p class="eyebrow"><b>Practice</b> &middot; every program in the guide</p><h1>Trace lab</h1><p class="lede">Pick any program and step through it line by line. The values and the output come from a real Java run recorded with the Java debugger, not from anyone's head, so you can trust what you see.</p></header>
+  <section class="sim"><div data-widget="tracer" data-ids="*"></div></section>
+</article>
+
+<article class="page" id="drills" data-title="Output drills" data-group="Practice" data-skip="1" hidden>
+  <header class="hero"><p class="eyebrow"><b>Practice</b> &middot; the question you always get</p><h1>Output drills</h1><p class="lede">Twenty-five programs in the shapes the midterms keep using, each with the real output and a line-by-line trace. Write the output on paper first.</p></header>
+  <section class="sim"><div data-widget="drills"></div></section>
+</article>
+
+<article class="page" id="compile" data-title="Does it compile?" data-group="Practice" data-skip="1" hidden>
+  <header class="hero"><p class="eyebrow"><b>Practice</b> &middot; the "find the error" questions</p><h1>Does it compile?</h1><p class="lede">Forty-seven short programs, each with the real javac result.</p></header>
+  <section class="sim"><div data-widget="compile"></div></section>
+</article>
+
+<article class="page" id="compare" data-title="All comparisons" data-group="Practice" data-skip="1" hidden>
+  <header class="hero"><p class="eyebrow"><b>Practice</b> &middot; judge between things quickly</p><h1>Everything side by side</h1><p class="lede">Every comparison in the guide on one page, grouped by topic. Use it to decide between two lookalike ideas, or to revise what tells them apart.</p></header>
+  <section class="sim"><div data-widget="compare"></div></section>
+</article>
+
+<article class="page" id="cheat" data-title="Revision sheet" data-group="Practice" data-skip="1" hidden>
+  <header class="hero"><p class="eyebrow"><b>Practice</b> &middot; the night before</p><h1>The one-page revision sheet</h1><p class="lede">Everything the midterm can ask, as short lists. Read it once the night before and once in the morning.</p></header>
+  <h2>Output questions: the order things run in</h2>
+  <div class="cols">
+    <div class="card"><span class="k">For the whole program</span><ol><li>Static code of the main class (before main).</li><li>main starts; a class's static code runs the first time it is used, once.</li><li>Each <code>new</code>: parent first, then field initialisers and instance blocks (as written), then the constructor body.</li><li>With <code>this(...)</code>: go inwards first; blocks run once before the innermost body; bodies finish from the inside out.</li></ol></div>
+    <div class="card"><span class="k">Traps</span><ul><li>Static changed through an object: one shared variable.</li><li><code>b = a</code> for objects: one object, two names.</li><li>Two classes with the same static name: two separate variables.</li><li>Parent constructor calling an overridden method: the child's fields are still 0 or null.</li><li>Primitive parameter: the caller is not changed.</li></ul></div>
+  </div>
+  <h2>Writing code</h2>
+  <div class="cols">
+    <div class="card"><span class="k">Class design</span><ul><li>Private fields, public getters and setters, setter checks the rule.</li><li>Constructors with <code>this.x = x</code>; a short one calling <code>this(...)</code> for defaults.</li><li>Automatic id: a <code>static</code> counter, <code>id = next++</code>.</li><li>Compare strings with <code>equals</code>.</li></ul></div>
+    <div class="card"><span class="k">Subclass</span><ul><li><code>extends</code>, constructor with <code>super(...)</code> first.</li><li>Override: same name, parameters and return type; access same or wider; <code>super.m()</code> to keep the old behaviour.</li><li>Overload: same name, different parameters, same class.</li><li>Parent type array, children inside, loop, <code>instanceof</code> then cast.</li></ul></div>
+    <div class="card"><span class="k">Arrays</span><ul><li><code>new int[5]</code>: zeros. <code>new Student[3]</code>: nulls, so <code>new</code> each one.</li><li>Jagged: <code>new int[3][]</code> then each row. <code>a[i].length</code> in the inner loop.</li><li><code>a = {1,2}</code> is only legal in the declaration. <code>a.length</code> has no brackets.</li></ul></div>
+  </div>
+  <h2>Definitions</h2>
+  <div class="scroll"><table><thead><tr><th>Word</th><th>One-line answer</th></tr></thead><tbody>
+    <tr><td><b>Inheritance</b></td><td>A child class acquires the fields and methods of a parent class (extends). One parent only.</td></tr>
+    <tr><td><b>Encapsulation</b></td><td>Binding data and code together and hiding the data: private fields, public getters and setters.</td></tr>
+    <tr><td><b>Polymorphism</b></td><td>One call, many behaviours: overriding, overloading and subclass polymorphism.</td></tr>
+    <tr><td><b>Overriding</b></td><td>A child replaces a parent's method with the same signature and return type. Decided at run time.</td></tr>
+    <tr><td><b>Overloading</b></td><td>Same name, different parameters, same class. Decided at compile time.</td></tr>
+    <tr><td><b>Subclass polymorphism</b></td><td>A parent reference refers to a child object. The variable decides what you can call, the object decides which version runs.</td></tr>
+    <tr><td><b>static</b></td><td>Belongs to the class, one copy shared by all objects. Static block: runs once when the class loads.</td></tr>
+    <tr><td><b>final</b></td><td>Variable: assigned once. Method: not overridden. Class: not extended.</td></tr>
+    <tr><td><b>Pass by value</b></td><td>The method gets a copy. For objects the copy is the reference, so the object is shared.</td></tr>
+    <tr><td><b>Garbage collection</b></td><td>An object with no references left is eligible to be freed automatically.</td></tr>
+  </tbody></table></div>
+  <h2>Access chart and common errors</h2>
+  <div class="scroll"><table><thead><tr><th></th><th>private</th><th>no modifier</th><th>protected</th><th>public</th></tr></thead><tbody>
+    <tr><td>Same class</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Same package</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Subclass, other package</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+    <tr><td>Other package, not a subclass</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+  </tbody></table></div>
+  <div class="scroll"><table><thead><tr><th>You see</th><th>It means</th></tr></thead><tbody>
+    <tr><td>constructor X in class X cannot be applied to given types</td><td>No constructor matches the call. Often: you wrote a constructor, so the no-argument one is gone, or the parent has no no-argument constructor</td></tr>
+    <tr><td>call to this/super must be first statement</td><td>Move it to the first line of the constructor, and only one of them</td></tr>
+    <tr><td>cannot find symbol</td><td>The variable's type does not have that method or field, or a typo</td></tr>
+    <tr><td>x has private access in Y</td><td>Use a getter or setter</td></tr>
+    <tr><td>cannot override the final method / inherit from final class</td><td>Remove the override, or the extends</td></tr>
+    <tr><td>non-static variable cannot be referenced from a static context</td><td>A static method used an instance member: create an object first</td></tr>
+    <tr><td>ClassCastException</td><td>A downcast to a type the object is not. Test with instanceof</td></tr>
+    <tr><td>NullPointerException</td><td>Used a member through null: a missing new, an empty array slot, or a null row</td></tr>
+    <tr><td>ArrayIndexOutOfBoundsException</td><td>Index below 0 or at length or more</td></tr>
+  </tbody></table></div>
+</article>

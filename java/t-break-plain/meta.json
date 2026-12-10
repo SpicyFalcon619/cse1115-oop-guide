@@ -1,0 +1,1 @@
+{ "title": "An unlabelled break leaves only the inner loop", "main": "Plain", "note": "break leaves the innermost loop. The outer loop carries on with the next row." }

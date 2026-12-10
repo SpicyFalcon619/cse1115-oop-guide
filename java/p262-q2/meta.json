@@ -1,0 +1,1 @@
+{ "title": "Summer 2026, Q2: Employee budget and salary", "main": "Main", "order": ["Employee.java","Main.java"], "note": "Exam question, Summer 2026 (262), Q2, 8 marks. e1, e3 and (after the last line) e2 are the same object; e2 first and e4 are the same object." }

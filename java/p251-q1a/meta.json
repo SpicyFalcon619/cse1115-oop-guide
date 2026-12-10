@@ -1,0 +1,1 @@
+{ "title": "Spring 2025, Q1(a): MindGame", "main": "Main", "order": ["Main.java"], "note": "Exam question, Spring 2025 (251), Q1(a), 4 marks. Order: static block once, then field initialisers and the instance block, then the constructor body." }

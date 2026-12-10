@@ -1,0 +1,1 @@
+{ "title": "A heterogeneous array: one loop, many behaviours", "main": "Test", "note": "The array holds Shape references, but each points at a different kind of object. The same call x.draw() runs a different method each time, chosen by the actual object." }

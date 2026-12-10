@@ -1,0 +1,1 @@
+{ "title": "The three ways to initialise fields, and the order they run in", "main": "Main", "note": "For every new object: field initialisers and instance blocks run first, top to bottom in the class; the constructor body runs last." }

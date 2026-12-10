@@ -1,0 +1,1 @@
+{ "title": "Passing an object: the reference is copied, the object is shared", "main": "Main", "note": "Java still passes by value, but the value is the reference. t and test are two arrows to the same object, so changing the object through test shows up through t." }

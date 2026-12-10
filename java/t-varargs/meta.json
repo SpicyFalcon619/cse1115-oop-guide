@@ -1,0 +1,1 @@
+{ "title": "varargs: the extra arguments arrive as an array", "main": "VarArgs", "note": "int... v is an int[] inside the method. Java builds the array from however many arguments you pass, including none." }

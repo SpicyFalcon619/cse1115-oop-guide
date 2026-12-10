@@ -1,0 +1,1 @@
+{ "title": "== against equals(), and toString()", "main": "Main", "note": "Point never overrides equals, so equals falls back to ==: two separate Point(1, 2) objects are not equal. Pt2 overrides it to compare the fields, so they are. println(c) calls Pt2’s toString automatically." }

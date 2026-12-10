@@ -1,0 +1,1 @@
+{ "title": "Spring 2024 Q1", "main": "Test", "show": ["Test.java"], "expect": "Point2D constructor\nx = 1, y = 2\nPoint2D constructor\nPoint3D constructor\nx = 5, y = 4, z = 3\n", "note": "The printed expected output spells the first line x= 1 and the second x = 5; that is a typing slip in the paper, so the output here uses one spelling." }

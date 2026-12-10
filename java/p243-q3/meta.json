@@ -1,0 +1,1 @@
+{ "title": "Fall 2024, Q3: a static counter", "main": "Operations", "note": "Exam question, Fall 2024 (243), Q3, 6 marks. Static means one shared copy, so calling Increment() through an object changes the same total." }

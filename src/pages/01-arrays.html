@@ -1,0 +1,114 @@
+<article class="page" id="arrays" data-title="Arrays" data-group="Arrays" hidden>
+  <header class="hero"><p class="eyebrow"><b>Arrays</b> &middot; lecture deck 02</p><h1>Arrays</h1><p class="lede">One name for a row of boxes of the same type. Java arrays are objects, they know their own length, and an array of objects starts out full of nulls.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The syntax you must know</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>You want to</th><th>Write</th></tr></thead><tbody>
+          <tr><td>Declare and create</td><td><code>int[] a = new int[10];</code></td></tr>
+          <tr><td>Declare and fill at once</td><td><code>int[] a = {1, 2, 3, 4, 5};</code></td></tr>
+          <tr><td>Fill after the declaration</td><td><code>a = new int[]{1, 2, 3};</code></td></tr>
+          <tr><td>Write and read a box</td><td><code>a[0] = 5;</code> and <code>int v = a[2];</code></td></tr>
+          <tr><td>How many boxes</td><td><code>a.length</code> (a field: no brackets)</td></tr>
+          <tr><td>Visit every box</td><td><code>for (int i = 0; i &lt; a.length; i++) ...</code> or <code>for (int x : a) ...</code></td></tr>
+        </tbody></table></div>
+        <p>The index runs from <b>0 to length - 1</b>. Anything outside that range throws <b>ArrayIndexOutOfBoundsException</b> when the program runs.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The shapes the exam uses</h3>
+        <p><b>Fill an array of objects from input</b> (Fall 2025 Q1): create the array, then create every object.</p>
+<pre class="rf-code">Student[] list = new Student[3];
+for (int i = 0; i &lt; list.length; i++) {
+    String name = scn.next();
+    int id = scn.nextInt();
+    list[i] = new Student(name, id, 0.0);   // the new is what makes the student
+}</pre>
+        <p><b>Sum, largest, count</b>: one loop with a running variable: <code>sum += a[i];</code>, or <code>if (a[i] &gt; max) max = a[i];</code> starting from <code>max = a[0]</code>.</p>
+        <p><b>Print each element</b>: a loop with <code>System.out.println(a[i])</code>. If the elements are objects, println calls their <code>toString()</code> (Summer 2025 Q1).</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Errors you should recognise on sight</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Code</th><th>What happens</th></tr></thead><tbody>
+          <tr><td><code>a = {3, 4};</code> after the declaration</td><td>Compile error: the bare brace list needs the declaration, or <code>new int[]</code> in front</td></tr>
+          <tr><td><code>new int[3]{1, 2, 3}</code></td><td>Compile error: size and values together</td></tr>
+          <tr><td><code>a.length()</code></td><td>Compile error: for arrays length is a field, not a method</td></tr>
+          <tr><td><code>i &lt;= a.length</code> in a loop</td><td>Run-time ArrayIndexOutOfBoundsException on the last round</td></tr>
+          <tr><td>Using <code>list[1].name</code> before <code>list[1] = new ...</code></td><td>Run-time NullPointerException</td></tr>
+        </tbody></table></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Index</b><p>0 to length - 1. The size is a field: a.length.</p></div>
+      <div class="ls-card"><b>Defaults</b><p>0 for numbers, false for boolean, null for objects.</p></div>
+      <div class="ls-card"><b>Objects</b><p>An array of objects holds nulls until you write new for each slot.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>What does new Student[3] contain?</summary><p>Three null boxes. No Student exists until you write new Student(...) for each position.</p></details>
+      <details><summary>Is a = {1, 2}; allowed after int[] a = new int[2];?</summary><p>No. The brace list alone is allowed only in the declaration. Write a = new int[]{1, 2};.</p></details>
+      <details><summary>int[] b = a; changes b[0]. Does a[0] change?</summary><p>Yes. b = a copies the arrow, so b and a are two names for one array.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="arrays-2d" data-title="2D and jagged arrays" data-group="Arrays" hidden>
+  <header class="hero"><p class="eyebrow"><b>Arrays</b> &middot; the part your note marks as complex</p><h1>2D and jagged arrays</h1><p class="lede">A 2D array is an array whose boxes each hold another array. So the rows can have different lengths, and a row can be missing.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The expressions that matter</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Expression</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td><code>g.length</code></td><td>Number of rows</td></tr>
+          <tr><td><code>g[i].length</code></td><td>Length of row i (the number of columns in that row)</td></tr>
+          <tr><td><code>g[i][j]</code></td><td>The element at row i, place j</td></tr>
+          <tr><td><code>g[i]</code></td><td>The whole row: an <code>int[]</code> (or null if it was never created)</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Creating them</h3>
+<pre class="rf-code">int[][] g = new int[2][3];          // rectangular: 2 rows of 3
+int[][] t = new int[3][];           // jagged: 3 rows, none created yet
+t[0] = new int[5];
+t[1] = new int[]{3, -1};
+t[2] = new int[]{9, 2, 6};
+int[][] m = {{1, 2, 3}, {5, 6}};    // jagged in one line</pre>
+        <p>Rules: the <b>first size is compulsory</b>, <code>new int[][3]</code> is an error. A size and values together, <code>new int[3]{3, 4, 5}</code>, is an error. A row that has not been created is <b>null</b>.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Nested loops, the two forms</h3>
+<pre class="rf-code">for (int i = 0; i &lt; t.length; i++) {
+    for (int j = 0; j &lt; t[i].length; j++) {
+        sum += t[i][j];
+    }
+}
+
+for (int[] row : t) {
+    for (int x : row) {
+        sum += x;
+    }
+}</pre>
+        <p>The inner limit is always <code>t[i].length</code> for jagged arrays. Both loops give the same sum (here 27). The shape of Summer 2025 Q1 and Fall 2025 Q1 is exactly this, with objects in the boxes instead of numbers.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Rows</b><p>g.length rows. Row i has g[i].length boxes.</p></div>
+      <div class="ls-card"><b>Jagged</b><p>new int[3][] then build each row. Every row can differ.</p></div>
+      <div class="ls-card"><b>Null row</b><p>Using a row before you create it throws NullPointerException.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>int[][] t = new int[3][]; What is t[1]?</summary><p>null. Only the outer array exists. You must write t[1] = new int[...] before using it.</p></details>
+      <details><summary>Row 0 has 2 seats, row 1 has 3, row 2 has 1. Write the creation.</summary><p><code>Seat[][] hall = new Seat[3][]; hall[0] = new Seat[2]; hall[1] = new Seat[3]; hall[2] = new Seat[1];</code> Then fill every position with new Seat(...).</p></details>
+      <details><summary>How do you count every element of a jagged array?</summary><p>Add up g[i].length over all rows, or count inside the nested loop. Never use a fixed inner limit.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="loops" data-title="break, continue, labels" data-group="Arrays" hidden>
+  <header class="hero"><p class="eyebrow"><b>Arrays</b> &middot; in lecture deck 02, so it can appear in a trace</p><h1>break, continue and labels</h1><p class="lede">Three ways to leave a loop early. The labelled break from the slides is the one to be careful with.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>What each one does</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Statement</th><th>Effect</th></tr></thead><tbody>
+          <tr><td><code>break;</code></td><td>Leaves the innermost loop or switch</td></tr>
+          <tr><td><code>continue;</code></td><td>Skips to the next round of the loop. In a for loop it still runs the update (<code>i++</code>)</td></tr>
+          <tr><td><code>break Outer;</code></td><td>Leaves the loop or block labelled <code>Outer:</code>, however deep you are</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Tracing the slide example</h3>
+        <p>In the slide program the label sits on a <b>block</b>, not a loop. When <code>i == j</code> first becomes true (at 1 1), <code>break Outer;</code> jumps to the end of the block. The loops are abandoned and so is <code>int x = 10; println(x);</code>, but the line after the block, <code>println("out")</code>, still runs. So the output is hello, 1 1, break, out.</p>
+        <p class="note"><b class="k">TIP</b>When you trace loops, keep a small table of the loop variables and write a new row every round. Do not trust the pattern in your head.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>break</b><p>Leaves the innermost loop.</p></div>
+      <div class="ls-card"><b>continue</b><p>Next round only.</p></div>
+      <div class="ls-card"><b>break Label</b><p>Leaves the labelled statement, so it can leave several loops.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>In nested loops, does a plain break stop the outer loop?</summary><p>No. It leaves only the innermost loop. The outer loop carries on with its next round.</p></details>
+      <details><summary>What does continue do in a for loop?</summary><p>It skips the rest of this round and goes to the update part (i++) and then the condition.</p></details>
+    </div>
+  </section>
+</article>

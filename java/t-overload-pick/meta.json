@@ -1,0 +1,1 @@
+{ "title": "Overloading: which f runs for each argument?", "main": "Pick", "note": "No exact match for a byte or a char, so Java widens to the closest primitive that exists: int. A float widens to double. A String fits only f(Object). All of this is decided by the compiler, before the program runs." }

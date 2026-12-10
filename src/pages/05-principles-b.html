@@ -1,0 +1,183 @@
+<article class="page" id="overloading" data-title="Method overloading" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; polymorphism: overloading, from your note</p><h1>Method overloading</h1><p class="lede">Several methods with the same name and different parameters. The compiler chooses between them from the arguments you write.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The conditions</h3>
+        <ul><li>The methods are in the <b>same class</b> (or one is inherited).</li><li>They have the <b>same name</b>.</li><li>Their parameters <b>differ</b> in number, type or order. That list, with the name, is the <b>signature</b>.</li><li>The <b>return type is not part of the signature</b>: it may differ, but it cannot be the only difference.</li></ul>
+<pre class="rf-code">void test()            { ... }
+void test(int a)       { ... }
+double test(double a)  { ... }
+// int test(int b)     { ... }    // error: same signature as test(int a)</pre>
+        <p>The choice is made at <b>compile time</b>, which is why it is called <b>static binding</b> (early binding).</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Which one is picked</h3>
+        <p>Java looks for an exact match first. If there is none it <b>widens</b> the argument to the nearest type that exists: byte, short, char to int, int to long, long to float, float to double. In the traced program, <code>f(byte)</code> and <code>f(char)</code> choose <code>f(int)</code>, a float chooses <code>f(double)</code>, and a String can only reach <code>f(Object)</code>.</p>
+        <p>Constructors are overloaded the same way and can call each other with <code>this(...)</code>.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Overloading in the exam</h3>
+        <p><code>p.print(&quot;Assignment.pdf&quot;, 3)</code> while the class only has <code>print(String)</code> (Summer 2025 Q4): add <code>print(String doc, int copies)</code> beside it, without touching the old one. And Fall 2025 Q5(b): add <code>summon(String)</code> and <code>summon(Demon, String)</code> next to the existing <code>summon()</code>.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Signature</b><p>Name plus the parameter types in order.</p></div>
+      <div class="ls-card"><b>Not enough</b><p>A different return type alone is a compile error.</p></div>
+      <div class="ls-card"><b>Binding</b><p>Compile time, from the arguments.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Can int f() and double f() both be in one class?</summary><p>No. They have the same signature. Only the return type differs, which is not enough.</p></details>
+      <details><summary>Is overloading decided at compile time or run time?</summary><p>Compile time (static binding), from the types of the arguments.</p></details>
+      <details><summary>f(int) and f(double) exist. You call f(5L). Which runs?</summary><p>Neither exactly: long widens to double, so f(double).</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="overriding" data-title="Method overriding" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; polymorphism: overriding, from your note</p><h1>Method overriding</h1><p class="lede">A child class writes its own version of a parent's method. The slides call the lookup dynamic binding, because it happens while the program runs.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The rules</h3>
+        <ul><li>The child method has the <b>same name and parameter list</b> (the signature) and the <b>same return type</b>.</li><li>Its access is <b>equal or more accessible</b>. A public parent method cannot become package-level.</li><li><b>static</b> methods cannot be overridden. <b>final</b> methods cannot be overridden. Constructors cannot be overridden.</li><li><code>super.method()</code> inside the child runs the parent's version.</li></ul>
+<pre class="rf-code">class Parent { public void display() { System.out.println("Display in Parent"); } }
+class Child extends Parent {
+    @Override
+    public void display() {
+        super.display();                              // optional: keep the old behaviour
+        System.out.println("Display in Child");
+    }
+}</pre></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Overloading and overriding side by side</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>Overloading</th><th>Overriding</th></tr></thead><tbody>
+          <tr><td>Classes</td><td>Same class</td><td>Parent and child</td></tr>
+          <tr><td>Parameters</td><td>Different</td><td>Same</td></tr>
+          <tr><td>Return type</td><td>Free</td><td>Same</td></tr>
+          <tr><td>Decided</td><td>Compile time</td><td>Run time</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Exam shapes</h3>
+        <ul><li>"Override the honk() method, print a sentence, then invoke the overridden method": the body is the sentence and <code>super.honk();</code>.</li><li>"The Bus class attempts to override the final move()": delete the method from Bus (Spring 2025 Q3).</li><li>"Override toString so that println(hall[r][c]) prints R0-S0(...)" (Summer 2025 Q1).</li><li>Output questions: a method called through a parent variable runs the child's version (Fall 2025 Q5, Summer 2025 Q5).</li></ul></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Same</b><p>Name, parameters, return type. Access equal or wider.</p></div>
+      <div class="ls-card"><b>Never</b><p>static, final and constructors cannot be overridden.</p></div>
+      <div class="ls-card"><b>Calls</b><p>super.method() reaches the parent's version.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Can a child make an overriding method less accessible?</summary><p>No. The access must be the same or wider, so public cannot become package-private.</p></details>
+      <details><summary>What is @Override for?</summary><p>It asks the compiler to check that the method really overrides a parent method, which catches a mistyped name or parameter list.</p></details>
+      <details><summary>Can a static method be overridden?</summary><p>No. A child's static method with the same name only hides the parent's, and the variable type decides which runs.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="polymorphism" data-title="Subclass polymorphism and casting" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; polymorphism: sub class, from your note</p><h1>Subclass polymorphism and casting</h1><p class="lede">A parent variable can hold a child object. The variable decides what you may call, the object decides which version runs. The questions are all about telling those two apart.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The two checks</h3>
+<pre class="rf-code">Animal a = new Bird();
+a.sleep();        // OK: Animal has sleep(); runs Bird's version (object decides)
+a.fly();          // COMPILE ERROR: Animal has no fly() (variable decides)
+((Bird) a).fly(); // OK: cast, then Bird has fly()</pre>
+        <ol><li><b>Compile time:</b> the type of the <b>variable</b> must have the method.</li><li><b>Run time:</b> the type of the <b>object</b> picks which overridden version runs.</li></ol>
+        <p><b>Fields do not follow the object.</b> With <code>Parent p = new Child();</code>, <code>p.x</code> reads the <b>Parent's</b> x even if Child has its own. Only methods are overridden.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Casting and instanceof</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Code</th><th>Result</th></tr></thead><tbody>
+          <tr><td><code>Animal a = new Bird();</code></td><td>Upcast, automatic, always safe</td></tr>
+          <tr><td><code>Bird b = a;</code></td><td>Compile error: needs an explicit cast</td></tr>
+          <tr><td><code>Bird b = (Bird) a;</code> (a really is a Bird)</td><td>Fine</td></tr>
+          <tr><td><code>Bird b = (Bird) a;</code> (a is a Horse)</td><td>Compiles, then <b>ClassCastException</b> at run time</td></tr>
+          <tr><td><code>(String) birdVariable</code></td><td>Compile error: unrelated classes</td></tr>
+          <tr><td><code>if (a instanceof Bird) ((Bird) a).fly();</code></td><td>Safe: tests first</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Heterogeneous arrays and why it helps</h3>
+        <p>An array of the parent type can hold different children (Summer 2024 Q5, Fall 2024 Q5, Summer 2026 Q4):</p>
+<pre class="rf-code">Shape[] s = new Shape[3];
+s[0] = new Rectangle();  s[1] = new Circle();  s[2] = new Triangle();
+for (Shape x : s) x.draw();       // each draws itself</pre>
+        <p>The benefit from the slides: one method <code>drawShape(Shape shape)</code> works for every shape, including ones written later, without any change. The program is easy to extend.</p>
+        <p><b>Binding:</b> static, private and final methods are bound at compile time. Overridden methods are bound at run time (dynamic binding).</p></div></div>
+      <div class="beat"><span class="bn">4</span><div><h3>Answering a "which statement works" question</h3>
+        <p>For Summer 2025 Q5(a), ask three things for every statement, in this order: (1) <b>Does the variable's class have this method?</b> If not: compile error. (2) <b>Is the cast possible, and is the object really that type?</b> If the object is not: ClassCastException. (3) Otherwise: <b>which version does the real object have?</b></p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Variable</b><p>Decides which methods and fields you may name.</p></div>
+      <div class="ls-card"><b>Object</b><p>Decides which overridden method runs.</p></div>
+      <div class="ls-card"><b>Wrong cast</b><p>ClassCastException at run time. Guard with instanceof.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Animal a = new Dog(); a.fetch(); where only Dog has fetch(). Result?</summary><p>Compile error. The variable type Animal has no fetch(). Cast: ((Dog) a).fetch().</p></details>
+      <details><summary>Parent p = new Child(); both have int x. What does p.x give?</summary><p>The Parent's x. Fields are chosen by the variable type, not the object.</p></details>
+      <details><summary>What does instanceof Bird return for an object that is a subclass of Bird?</summary><p>true. instanceof is true for the class and for its subclasses.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="static" data-title="static" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; static method, block and field, from your note</p><h1>static: method, block and field</h1><p class="lede">One copy, owned by the class, shared by every object. The block runs once when the class loads, before main for the main class.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The three kinds</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Member</th><th>What it is</th><th>Rules</th></tr></thead><tbody>
+          <tr><td><b>static variable</b></td><td>One copy for the whole class, set up when the class loads</td><td>Reach it with the class name: <code>Student.courseName</code></td></tr>
+          <tr><td><b>static method</b></td><td>Can be called without an object</td><td>Can use only static members. No <code>this</code>, no <code>super</code></td></tr>
+          <tr><td><b>static block</b></td><td>Setup code that runs once when the class loads</td><td>Runs before main (for the main class). Can throw exceptions</td></tr>
+        </tbody></table></div>
+<pre class="rf-code">class Counter {
+    static int count = 0;       // shared
+    int mine = 0;               // one per object
+    Counter() { count++; mine++; }
+}
+// three objects: count is 3, each mine is 1</pre></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The two brainstorm questions from the slides</h3>
+        <p><b>"What will be the value of count if 3 objects of Counter are created?"</b> 3, because the single static count is increased by each constructor.</p>
+        <p><b>"Why is the main method declared as static?"</b> The JVM must start the program before any object exists. A static method can be called with no object, so main is static.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Exam pattern</h3>
+        <ul><li>A trace with a static counter changed through objects: all names show the same value (Spring 2026 Q3, Summer 2026 Q2, Fall 2024 Q3).</li><li>A static method calling an instance field: compile error, "non-static variable cannot be referenced from a static context".</li><li>A static method called through an object (<code>c1.Counter()</code>): legal, still the class's method.</li><li>When static code runs: the class is loaded the first time it is used. Two static blocks run in the order they are written.</li></ul></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Shared</b><p>One static variable for all objects.</p></div>
+      <div class="ls-card"><b>Static method</b><p>Only static members inside. No this.</p></div>
+      <div class="ls-card"><b>Static block</b><p>Once, at class load, before main.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Can a static method use an instance variable?</summary><p>No. There is no object and no this inside a static method, so there is no instance variable to read.</p></details>
+      <details><summary>How many times does a static block run if you create 10 objects?</summary><p>Once, when the class is first loaded.</p></details>
+      <details><summary>Can an instance method use a static variable?</summary><p>Yes. Instance code can always use static members.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="final" data-title="final" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; final keyword, with extra questions as your note asks</p><h1>The final keyword</h1><p class="lede">final restricts: a final variable is set once, a final method cannot be overridden, a final class cannot be extended.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>On a variable</h3>
+<pre class="rf-code">final int MAX = 100;            // constant, set at the declaration
+// MAX = 200;                   // compile error
+
+class Student {
+    final String STUDENT_ID;    // blank final
+    Student(String id) {
+        this.STUDENT_ID = id;   // set once, in the constructor
+    }
+}
+
+class Config {
+    static final int LIMIT;     // static blank final
+    static { LIMIT = 500; }     // set once, in a static block
+}</pre>
+        <p>A blank final that is never set is a compile error ("might not have been initialized"). A <code>static final</code> blank is set in a <b>static block</b>, not in a constructor.</p>
+        <p><b>final on a reference</b> stops the variable pointing elsewhere. The object it points to can still change.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>On a method and on a class</h3>
+<pre class="rf-code">class Parent { final void show() { ... } }
+class Child extends Parent { /* void show() { } */ }   // error: cannot override
+
+final class Vehicle { ... }
+// class Car extends Vehicle { }                       // error: cannot inherit from final</pre>
+        <p>A final method can still be called and inherited. A final class can still be used to make objects. Because they cannot be overridden or extended, the compiler can bind their calls early.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>In the exam</h3>
+        <ul><li>"The Bus class attempts to override the move() method which is final" (Spring 2025 Q3): remove the override.</li><li>"final String company ... setCompany(...)" (Fall 2025 Q3): a final field cannot be assigned in a setter, only in the constructor.</li><li>Product's <code>public final int getCode()</code> in the Fall 2025 diagram: the subclasses must not override it.</li></ul></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Variable</b><p>Assigned once. Blank final: in the constructor.</p></div>
+      <div class="ls-card"><b>Method</b><p>No override.</p></div>
+      <div class="ls-card"><b>Class</b><p>No subclass.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Where must a blank final instance variable be assigned?</summary><p>In the constructor (every constructor must assign it, exactly once).</p></details>
+      <details><summary>final Student s = new Student(); s.name = "x"; Allowed?</summary><p>Yes. final only stops s from pointing at a different object. The object itself can change.</p></details>
+      <details><summary>Where is a static final blank variable assigned?</summary><p>In a static block.</p></details>
+    </div>
+  </section>
+</article>

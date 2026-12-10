@@ -1,0 +1,1 @@
+{ "title": "Fall 2025, Q5(a): the for-each loop over a Demon array", "main": "Main", "note": "Exam question, Fall 2025 (253), Q5(a). Every element is a Demon reference, but the object decides which summon() runs: the Upper moons run their own version, which calls the Lower version through super." }

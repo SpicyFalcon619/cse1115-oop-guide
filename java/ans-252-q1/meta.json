@@ -1,0 +1,1 @@
+{ "title": "Summer 2025 Q1", "main": "Cineplex", "show": ["Cineplex.java"], "loose": true, "expect": "R0-S0(Row0,Seat0)  R0-S1(Row0,Seat1)\nR1-S0(Row1,Seat0)  R1-S1(Row1,Seat1)  R1-S2(Row1,Seat2)\nR2-S0(Row2,Seat0)\nR1-S2(VIP)\n", "note": "The printed expected output has one slip in its first line (it shows R1-S2 there); row 0 has only two seats." }

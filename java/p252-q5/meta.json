@@ -1,0 +1,1 @@
+{ "title": "Summer 2025, Q5(a): the seven println statements", "main": "Main", "exception": true, "note": "Exam question, Summer 2025 (252), Q5(a), 3 marks. Statement 0 does not compile, so it is left out here. Statement 5 is run last because it throws ClassCastException: escher is a Rectangle, not a Square." }

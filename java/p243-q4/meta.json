@@ -1,0 +1,1 @@
+{ "title": "Fall 2024, Q4: constructor chain with this(...) and two blocks", "main": "Sum", "note": "Exam question, Fall 2024 (243), Q4, 6 marks. new Sum(100,150,300) calls Sum(50,20) which calls Sum(500). The instance blocks run once, before the innermost constructor’s body." }

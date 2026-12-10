@@ -1,0 +1,1 @@
+{ "title": "Why you need this: the parameter hides the field", "main": "Main", "note": "Inside the constructor, owner means the parameter, so owner = owner copies the parameter onto itself. The field stays null and 0. this.owner = owner fixes it." }

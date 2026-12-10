@@ -1,0 +1,1 @@
+{ "title": "Recursion: every call gets its own frame", "main": "MyMathLibrary", "note": "Watch the call stack grow with one frame per call, each with its own n, then shrink as the answers are multiplied on the way back." }

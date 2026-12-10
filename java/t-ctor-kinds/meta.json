@@ -1,0 +1,1 @@
+{ "title": "Four constructors: parameterised, default, shorter and copy", "main": "Main", "note": "Java picks the constructor whose parameter list matches the call. The copy constructor takes another Student and copies its fields, giving a separate object." }

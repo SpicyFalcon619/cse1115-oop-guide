@@ -1,0 +1,1 @@
+{ "title": "Summer 2025 Q4", "main": "ColorPrinter", "show": ["ColorPrinter.java"], "expect": "Printing 3 copies of the document: Assignment.pdf\nPrinting copy 1\nPrinting copy 2\nPrinting copy 3\nPrinting document: Report.pdf\nRed Color mode enabled\n" }

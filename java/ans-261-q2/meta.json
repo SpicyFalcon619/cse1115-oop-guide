@@ -1,0 +1,1 @@
+{ "title": "Spring 2026 Q2", "main": "Main", "show": ["Main.java"], "expect": "Buddy barks\nName: Buddy, Age: 3\nThis is a dog.\n" }

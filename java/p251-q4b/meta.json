@@ -1,0 +1,1 @@
+{ "title": "Spring 2025, Q4(b): Box and a null reference", "main": "Main", "note": "Exam question, Spring 2025 (251), Q4(b), 4 marks. b1 = null removes one arrow; the object survives because b2 still points at it." }

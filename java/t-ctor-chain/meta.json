@@ -1,0 +1,1 @@
+{ "title": "this(...) lets one constructor call another", "main": "Main", "note": "Box(5) calls Box(5, 5, 5) through this(len, len, len). The this(...) call must be the first statement in the constructor." }

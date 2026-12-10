@@ -1,0 +1,1 @@
+{ "title": "Static methods belong to the class", "main": "Main", "note": "A static method can be called with the class name and no object. Inside it you can use only static members: there is no this, so there is no id to read." }

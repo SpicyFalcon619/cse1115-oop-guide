@@ -1,0 +1,1 @@
+{ "title": "Overriding, and calling the parent’s version with super", "main": "TestOverriding", "note": "Child’s display replaces Parent’s for Child objects. Its first line, super.display(), runs the replaced version before adding its own line." }

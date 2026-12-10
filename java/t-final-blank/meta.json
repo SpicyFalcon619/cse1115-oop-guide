@@ -1,0 +1,1 @@
+{ "title": "final variables: set once, never changed", "main": "Main", "note": "MAX_CGPA is set at its declaration. STUDENT_ID is a blank final: set exactly once, in the constructor. name is not final, so it can change. Trying s1.STUDENT_ID = \"X\" is a compile error." }

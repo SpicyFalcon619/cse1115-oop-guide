@@ -1,0 +1,161 @@
+<article class="page" id="inheritance" data-title="Inheritance" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; lecture deck 04, the 22-mark slides</p><h1>Inheritance</h1><p class="lede">A child class takes over everything non-private from its parent and adds its own. Java allows exactly one parent for a class.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The syntax and the vocabulary</h3>
+<pre class="rf-code">class Parent {
+    public int parentVariable = 10;
+    public void parentMethod() { System.out.println("Parent Method"); }
+}
+class Child extends Parent {
+    public int childVariable = 5;
+    public void childMethod() { parentMethod(); }     // inherited
+}</pre>
+        <div class="scroll"><table class="ls-t wrap"><tbody>
+          <tr><td>The class that is extended</td><td><b>superclass</b>, parent class, base class, ancestor class</td></tr>
+          <tr><td>The class that extends</td><td><b>subclass</b>, child class, derived class, extended class</td></tr>
+        </tbody></table></div>
+        <p>A Child object has its own copy of every non-static field of its parent, plus its own. <b>Purpose:</b> reuse existing code with little or no change, and organise classes in a hierarchy.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>What is and is not inherited</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Member of the parent</th><th>In the child</th></tr></thead><tbody>
+          <tr><td>public and protected fields and methods</td><td>Inherited and usable</td></tr>
+          <tr><td>No modifier members</td><td>Inherited and usable only if the child is in the same package</td></tr>
+          <tr><td>private members</td><td>Present in the object but not accessible. Use a getter</td></tr>
+          <tr><td>Constructors</td><td>Not inherited. The child writes its own and calls <code>super(...)</code></td></tr>
+          <tr><td>static members</td><td>Usable through the child's name, but they are the parent's single copy</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Kinds, and the Java restriction</h3>
+        <p><b>Single</b> (one parent), <b>multilevel</b> (a chain: Device, Electronics, SmartPhone) and <b>hierarchical</b> (one parent, several children) are allowed. <b>Multiple</b> inheritance (two parents) and <b>hybrid</b> inheritance are not allowed for classes: <code>class C extends A, B</code> does not compile. Every class ends at <code>java.lang.Object</code>.</p>
+        <p>Exam shape: "implement this class diagram" (Fall 2025 Q4: Product, Toiletries, Shampoo, Soap). Each box is a class, each arrow an <code>extends</code>, and each class needs its own fields, a constructor calling <code>super(...)</code>, and an override of <code>show()</code> that calls <code>super.show()</code>.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>extends</b><p>Child takes the parent's non-private members.</p></div>
+      <div class="ls-card"><b>Not inherited</b><p>Constructors. And private members are inaccessible.</p></div>
+      <div class="ls-card"><b>One parent</b><p>No multiple inheritance for classes.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Does Java allow class C extends A, B?</summary><p>No. A class can have only one parent. Java does not support multiple inheritance with classes.</p></details>
+      <details><summary>Are constructors inherited?</summary><p>No. Each class writes its own and the child calls the parent's with super(...).</p></details>
+      <details><summary>Can a child use its parent's private field?</summary><p>Not directly. The field exists inside the object, but only the parent's code can name it, so the child uses a public getter.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="super" data-title="super and constructor order" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; the super keyword, from your note</p><h1>super and constructor order</h1><p class="lede">super reaches the parent. Its most-tested use is the hidden super() call that makes parents finish before children start.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The three uses</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Use</th><th>Meaning</th></tr></thead><tbody>
+          <tr><td><code>super.name</code></td><td>The parent's field, when the child has one with the same name</td></tr>
+          <tr><td><code>super.message()</code></td><td>The parent's version of a method the child has overridden</td></tr>
+          <tr><td><code>super(...)</code></td><td>The parent's constructor. Must be the <b>first statement</b></td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The hidden super()</h3>
+        <p>If a constructor does not start with <code>this(...)</code> or <code>super(...)</code>, the compiler inserts <code>super();</code> as its first line. So the parent's constructor runs first.</p>
+<pre class="rf-code">class Vehicle {
+    Vehicle(String name) { System.out.println("Vehicle " + name); }
+}
+class Bike extends Vehicle {
+    Bike() {                // compile error: Vehicle() does not exist
+        System.out.println("Bike");
+    }
+}
+class Bike extends Vehicle {
+    Bike() {
+        super("Bike");      // the fix: first statement
+        System.out.println("Bike");
+    }
+}</pre>
+        <p>The error is: <i>constructor Vehicle in class Vehicle cannot be applied to given types</i>. It appears when the parent has constructors, none of which takes no arguments.</p>
+        <p><b>Order for new C()</b> where C extends B extends A: A's body, then B's, then C's (before each body, that class's field initialisers and instance blocks).</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Typical exam use</h3>
+        <ul><li>"Write the constructor of the Car class and invoke the parent class constructor": <code>Car(String brand, String model) { super(brand); this.modelName = model; }</code></li><li>"Override honk() ... then invoke the overridden method": <code>super.honk();</code> inside the override.</li><li>Reuse a parent's printing: <code>show() { super.show(); System.out.println("Expiry " + expiry); }</code></li></ul></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>First line</b><p>super(...) and this(...) must be the first statement.</p></div>
+      <div class="ls-card"><b>Hidden</b><p>No call written means super(); is added.</p></div>
+      <div class="ls-card"><b>Order</b><p>Parent body, then child body.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>The parent has only Parent(int x). The child has Child() { }. What happens?</summary><p>Compile error. The hidden super() has no matching constructor. Write super(5) or similar.</p></details>
+      <details><summary>Can one constructor contain both this(...) and super(...)?</summary><p>No. Each must be the first statement.</p></details>
+      <details><summary>new C() with C extends B extends A, each printing in its constructor. What is the order?</summary><p>A, then B, then C.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="object-class" data-title="Object class: toString and equals" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; equals objects, from your note</p><h1>The Object class: toString and equals</h1><p class="lede">Every class extends Object. Two of its methods you are expected to override: toString for readable printing and equals for comparing contents.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>What Object gives every class</h3>
+        <ul><li><code>toString()</code>: returns text for the object. Default: class name, @ and a hash code.</li><li><code>equals(Object)</code>: default compares with <code>==</code>, so true only for the same object.</li><li><code>hashCode()</code> and <code>getClass()</code>; the slides also list <code>clone()</code>.</li></ul>
+        <p>The slides say it directly: "Uses == to test for equality. If a class needs an implementation of equals which differs from the default, the class should override the method."</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Overriding them</h3>
+<pre class="rf-code">class Seat {
+    private int row, number;
+    private String tag;
+
+    @Override
+    public String toString() {                     // println(seat) uses this
+        return "R" + row + "-S" + number + "(" + tag + ")";
+    }
+
+    @Override
+    public boolean equals(Object o) {              // parameter type MUST be Object
+        if (!(o instanceof Seat)) return false;
+        Seat s = (Seat) o;
+        return row == s.row &amp;&amp; number == s.number;
+    }
+}</pre>
+        <p><code>@Override</code> protects you: if you wrote <code>equals(Seat s)</code>, that is an <b>overload</b>, the compiler would complain about @Override, and the real equals would still be Object's.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Using them</h3>
+        <ul><li><code>System.out.println(seat)</code> and <code>"x" + seat</code> call toString() for you (Summer 2025 Q1).</li><li><code>a == b</code> compares arrows. <code>a.equals(b)</code> compares whatever your equals compares.</li><li>For Strings, <code>equals</code> is already overridden to compare the text, so always use <code>s1.equals(s2)</code> for strings, never <code>==</code>.</li></ul></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>toString</b><p>Override it so printing shows something readable.</p></div>
+      <div class="ls-card"><b>equals</b><p>Default is ==. Override with parameter type Object.</p></div>
+      <div class="ls-card"><b>Strings</b><p>Use equals, not ==.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Two separate new Point(1, 2) objects, no equals override. a.equals(b)?</summary><p>false. The inherited equals uses ==, and they are two different objects.</p></details>
+      <details><summary>println(obj) shows Seat@1b6d3586. What is missing?</summary><p>An override of toString() in the Seat class.</p></details>
+      <details><summary>What must the parameter of an overriding equals be?</summary><p>Object. Any other type gives an overload, not an override.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="encapsulation" data-title="Encapsulation" data-group="Principles" hidden>
+  <header class="hero"><p class="eyebrow"><b>Principles</b> &middot; encapsulation, with extra questions as your note asks</p><h1>Encapsulation</h1><p class="lede">Hide the data, expose the behaviour. Private fields plus public getters and setters, so the class stays in charge of its own values.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The recipe</h3>
+<pre class="rf-code">public class Person {
+    private int age;                      // 1. fields private
+
+    public int getAge() { return age; }   // 2. public getter
+    public void setAge(int age) {         // 3. public setter, with a rule
+        if (age &gt;= 0) {
+            this.age = age;
+        }
+    }
+}</pre>
+        <p>Four benefits from the slides: it <b>hides complexity</b>, it lets you <b>add logic when a field is updated</b> (the age rule above), it is <b>easy to maintain</b>, and a field can be <b>read-only</b> (getter only) or <b>write-only</b> (setter only).</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>How the exam asks</h3>
+        <ul><li>"The price must not be accessed directly from outside the class" (Spring 2026 Q1): a private field with a getter and a setter.</li><li>"You cannot modify the access modifiers" (Fall 2025 Q3, Spring 2025 Q4a): do not make fields public. Add getters and setters, and change the main to call them.</li><li>"Ensure that age cannot be set to a negative value" (Summer 2025 Q3): put the check in the setter and have the constructor use the setter.</li><li>"Modify name so it can only be inherited by subclasses" (Summer 2025 Q3): that is <code>protected</code>.</li></ul></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Common errors</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Mistake</th><th>Fix</th></tr></thead><tbody>
+          <tr><td>main reads <code>f1.seatNumber</code> where it is private</td><td>Add <code>getSeatNumber()</code>, call it</td></tr>
+          <tr><td>A setter with no check when the question asks for a rule</td><td>Put the <code>if</code> in the setter</td></tr>
+          <tr><td>Making the field public to "fix" an error</td><td>Never. The question usually forbids it</td></tr>
+          <tr><td>A getter that returns void, or a setter that returns a value</td><td>Getter returns the field type. Setter returns void</td></tr>
+        </tbody></table></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Recipe</b><p>private fields, public getters and setters.</p></div>
+      <div class="ls-card"><b>Why</b><p>The class controls its own data and can change inside freely.</p></div>
+      <div class="ls-card"><b>Read-only</b><p>A getter and no setter.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>How do you make a field read-only?</summary><p>Make it private, write a getter, and do not write a setter (or set it only in the constructor).</p></details>
+      <details><summary>Why might a setter be better than a public field?</summary><p>The setter can check or transform the value, for example reject a negative age, and you can change the inside later without breaking the callers.</p></details>
+    </div>
+  </section>
+</article>

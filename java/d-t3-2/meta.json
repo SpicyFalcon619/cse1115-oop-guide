@@ -1,0 +1,1 @@
+{"title":"Drill 3.2: aliases, a static budget and a method that returns its argument","main":"Main","note":"The shape of Summer 2026 Q2: e3 = e1 gives two names for one object, promote() changes the object it receives and returns it, and a static budget is shared by everybody.","order":["Employee.java","Main.java"]}

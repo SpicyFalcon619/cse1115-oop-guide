@@ -1,0 +1,1 @@
+{ "title": "super reaches the parent’s variable and method", "main": "TestSuper", "note": "Child has two name fields: its own and the hidden one inherited from Parent. super.name reaches the parent’s; super.message() runs the parent’s version." }

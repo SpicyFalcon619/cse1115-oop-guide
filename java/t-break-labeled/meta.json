@@ -1,0 +1,1 @@
+{ "title": "A labelled break leaves the whole labelled block", "main": "Labeled", "note": "break Outer jumps past the end of the block labelled Outer, so the lines after the loops inside it never run." }

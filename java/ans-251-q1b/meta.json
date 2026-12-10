@@ -1,0 +1,1 @@
+{ "title": "Spring 2025 Q1(b)", "main": "Check", "show": ["Check.java"], "expect": "width=10 height=10 length=10\nwidth=5 height=10 length=0\nwidth=3 height=6 length=9\nwidth=3 height=6 length=9\n", "note": "The printed Main creates four shapes but prints nothing, so a show() method and four calls were added only to prove the constructors work." }

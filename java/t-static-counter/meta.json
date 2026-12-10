@@ -1,0 +1,1 @@
+{ "title": "A static variable is shared; an instance variable is per object", "main": "Counter", "note": "There is one count, kept with the class. Every constructor adds to it, so three objects make it 3. Each object has its own mine, which stays 1." }

@@ -1,0 +1,1 @@
+{ "title": "Reference variables: one object, many names", "main": "Refs", "note": "A variable of a class type holds a reference (an arrow) to an object, not the object. r = k copies the arrow, so two variables now point at the same object, and Rashid’s old object has no arrow left." }

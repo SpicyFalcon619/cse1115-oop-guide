@@ -1,0 +1,1 @@
+{ "title": "Fall 2025, Q2: this(6), blocks and two classes with a cnt", "main": "B", "note": "Exam question, Fall 2025 (253), Q2, 6 marks. A and B each have their own static cnt. Note that this(6) runs the instance block first, because the field and block work happens before the constructor body, and only once per object." }

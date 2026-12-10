@@ -1,0 +1,1 @@
+{ "title": "Encapsulation: the class guards its own data", "main": "Main", "note": "balance is private, so the only way to change it is deposit(), and deposit() refuses a negative amount. If balance were public, main could write a.balance = -999 and nothing could stop it." }

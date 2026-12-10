@@ -1,0 +1,1 @@
+{ "title": "Spring 2025 Q3", "main": "VehicleTest", "show": ["VehicleTest.java"], "expect": "Bus is starting\nBus needs fuel\nVehicle is moving\nPedal the cycle\n", "note": "Two errors: Bus.move() tries to override a final method, so it is removed; and needFuel() and pedal() do not exist on a Vehicle reference, so a cast is needed." }

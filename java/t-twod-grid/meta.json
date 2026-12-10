@@ -1,0 +1,1 @@
+{ "title": "A rectangular 2D array, then a 2D array with no rows yet", "main": "Grid", "note": "g[i][j]: i picks the row, j picks the place inside that row. g.length is the number of rows, g[i].length is the length of row i." }

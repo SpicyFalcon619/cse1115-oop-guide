@@ -1,0 +1,1 @@
+{ "title": "Constructors run from the top of the family down", "main": "CallingCons", "note": "new C() starts C’s constructor, but its very first act is the hidden super() call, so B runs, whose first act is super(), so A runs first. The bodies finish in the order A, B, C." }

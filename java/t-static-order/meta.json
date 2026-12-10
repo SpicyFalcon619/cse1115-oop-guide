@@ -1,0 +1,1 @@
+{ "title": "When static code runs: once, the first time the class is used", "main": "Main", "note": "Main’s static block runs before main. Demo’s runs the first time Demo is touched (here, the call Demo.hello()), and never again. Instance code runs for every new object." }

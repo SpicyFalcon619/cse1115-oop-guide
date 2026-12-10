@@ -1,0 +1,1 @@
+{ "title": "super(...) with an argument", "main": "Bike", "note": "Vehicle has no no-argument constructor, so Bike must call super(\"Bike\") itself. Without it the compiler says: constructor Vehicle in class Vehicle cannot be applied to given types." }

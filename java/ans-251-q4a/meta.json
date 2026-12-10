@@ -1,0 +1,1 @@
+{ "title": "Spring 2025 Q4(a)", "main": "FTest", "show": ["FTest.java"], "expect": "seat number of Maria: 3\nseat number of John: 32\n" }

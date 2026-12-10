@@ -1,0 +1,1 @@
+{ "title": "Spring 2026, Q3: static block, instance block, constructor", "main": "Main", "order": ["Test.java","Main.java"], "note": "Exam question, Spring 2026 (261), Q3, 8 marks. count is static, so all three variables print the same count. id belongs to the object; t3 is another name for t1." }

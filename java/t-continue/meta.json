@@ -1,0 +1,1 @@
+{ "title": "continue skips the rest of this round only", "main": "Skip", "note": "When i is even, continue jumps straight to i++ and the new round, so println() is skipped." }

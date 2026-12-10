@@ -1,0 +1,1 @@
+{ "title": "Casting down: instanceof protects you, a wrong cast throws", "main": "CastDemo", "exception": true, "note": "A Horse cannot be cast to Bird. instanceof returns false, so the guarded cast is skipped. The unguarded cast on the last lines throws ClassCastException at run time." }

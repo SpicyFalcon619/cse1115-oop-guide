@@ -1,0 +1,1 @@
+{"title":"Drill 2.4: a this(...) chain with two instance blocks","main":"Sum","note":"The shape of Summer and Fall 2024 Q4: three constructors that call each other with this(...), and two instance blocks. Remember: the blocks run once, just before the innermost constructor body."}

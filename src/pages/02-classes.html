@@ -1,0 +1,120 @@
+<article class="page" id="class-object" data-title="Classes, objects, references" data-group="Classes" hidden>
+  <header class="hero"><p class="eyebrow"><b>Classes</b> &middot; lecture deck 03</p><h1>Classes, objects and references</h1><p class="lede">A class is the blueprint, an object is one thing built from it, and a variable of a class type holds an arrow to an object, not the object.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>A class, and using it</h3>
+<pre class="rf-code">public class BankAccount {
+    public String name;          // fields (instance variables)
+    public double balance;
+
+    public void deposit(double amount) {   // a method
+        balance = balance + amount;
+    }
+}
+
+BankAccount acc = new BankAccount();   // an object
+acc.name = "Rashid";                   // the dot operator
+acc.deposit(2000);</pre>
+        <p><code>new</code> builds the object. <code>acc</code> is only the arrow to it. The dot reaches inside.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Default values</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Type of field or array box</th><th>Default</th></tr></thead><tbody>
+          <tr><td>int, long, short, byte</td><td><code>0</code></td></tr><tr><td>double, float</td><td><code>0.0</code></td></tr>
+          <tr><td>boolean</td><td><code>false</code></td></tr><tr><td>char</td><td>the null character</td></tr>
+          <tr><td>any class type, including String</td><td><code>null</code></td></tr></tbody></table></div>
+        <p>Local variables get no default. Using one before it is assigned is a compile error.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Two names for one object</h3>
+<pre class="rf-code">BankAccount k = new BankAccount();
+BankAccount x = k;        // copies the arrow, no new object
+x.deposit(500);           // k sees the change too
+k = null;                 // k points nowhere; x still reaches the object
+// k.deposit(1);          // NullPointerException</pre>
+        <p>The statement <code>x = k</code> never creates an object. Only <code>new</code> does.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Class</b><p>The blueprint. Defines fields and methods.</p></div>
+      <div class="ls-card"><b>Object</b><p>One thing built with new, with its own fields.</p></div>
+      <div class="ls-card"><b>Reference</b><p>A variable holds an arrow. Assigning copies the arrow.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Student s = new Student(); Student t = s; How many objects are there?</summary><p>One. t = s copies the arrow, so s and t are two names for the same object.</p></details>
+      <details><summary>What is the default value of a String field?</summary><p>null, because String is a class type.</p></details>
+      <details><summary>What happens when you call a method on a null reference?</summary><p>NullPointerException at run time.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="constructors" data-title="Constructors and this" data-group="Classes" hidden>
+  <header class="hero"><p class="eyebrow"><b>Classes</b> &middot; initialisation and constructor, from your note</p><h1>Constructors and this</h1><p class="lede">The code that runs when you write new. Learn the rules, the shadowing trap, and how one constructor calls another.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The rules</h3>
+        <ul><li>Same name as the class. <b>No return type</b>, not even void.</li><li>Runs automatically at <code>new</code>. You never call it by name.</li><li>No constructor written: Java adds an invisible one with no parameters. <b>Write any constructor and the invisible one is gone.</b></li><li>Constructors can be <b>overloaded</b>: different parameter lists.</li><li><b>Not inherited.</b> A subclass writes its own.</li></ul>
+<pre class="rf-code">class Student {
+    String name;  int id;  double cgpa;
+
+    Student() { }                                   // no-argument
+    Student(String name, int id, double cgpa) {     // all fields
+        this.name = name;  this.id = id;  this.cgpa = cgpa;
+    }
+    Student(Student s) {                            // copy constructor
+        name = s.name;  id = s.id;  cgpa = s.cgpa;
+    }
+}</pre></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>this: the current object</h3>
+        <p><code>this.name = name;</code> assigns the parameter to the field. Without <code>this.</code>, <code>name = name;</code> assigns the parameter to itself and the field stays null (the slides show exactly this bug). <code>this</code> cannot be used in a static method.</p>
+        <p><code>this(...)</code> calls another constructor of the same class and must be the <b>first statement</b>:</p>
+<pre class="rf-code">Box(double len) {
+    this(len, len, len);     // hands over to Box(double, double, double)
+}</pre></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>What the exam asks</h3>
+        <ul><li>"Write a constructor to initialise ... with the this reference keyword" (Summer 2024 Q1, Fall 2024 Q1): the all-fields constructor above, plus a getter and a setter for the private field.</li><li>"If the department is not provided, it should default to Bond" (Spring 2026 Q1): two constructors, the short one calling <code>this(name, "Bond")</code>.</li><li>"Implement the constructors so the program runs" (Spring 2025 Q1b): default, two-argument, three-argument and copy constructor.</li></ul></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Constructor</b><p>Class name, no return type, runs at new.</p></div>
+      <div class="ls-card"><b>Default constructor</b><p>Only exists if you wrote none.</p></div>
+      <div class="ls-card"><b>this(...)</b><p>First statement. Calls another constructor of this class.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>A class has only Student(String name). Does new Student() compile?</summary><p>No. Writing a constructor removed the invisible no-argument one.</p></details>
+      <details><summary>What is wrong with Student(String name) { name = name; }?</summary><p>The parameter hides the field, so it assigns the parameter to itself. Use this.name = name.</p></details>
+      <details><summary>Can a constructor have a return type?</summary><p>No. With a return type it is an ordinary method that merely shares the class name.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="init-order" data-title="Initialisation order" data-group="Classes" hidden>
+  <header class="hero"><p class="eyebrow"><b>Classes</b> &middot; instance block and initial fields, from your note</p><h1>The order things run in</h1><p class="lede">Every past paper has an "write the output" question about static blocks, instance blocks and constructors. This page gives you the recipe, then the traps.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>The recipe for tracing a program</h3>
+        <ol>
+          <li><b>Static code of the main class</b> runs first, top to bottom: static fields with values and static blocks. This is before main.</li>
+          <li><b>main starts.</b> Each time a class is used for the first time (new, a static method or a static variable), its static code runs right then, once.</li>
+          <li>For every <b>new</b>: first the parent's constructor part (the whole of steps 3 to 5 for the parent), then in the child:</li>
+          <li>field initialisers and <b>instance blocks</b>, in the order they are written in the class,</li>
+          <li>then the <b>constructor body</b>.</li>
+          <li>If a constructor begins with <code>this(...)</code>, jump to that constructor first. Steps 4 and 5 happen only in the constructor that does <b>not</b> begin with this(...), and the bodies then finish from the innermost outwards.</li>
+        </ol>
+        <p class="note"><b class="k">TIP</b>Keep a small table: one column for each static variable, one for each object's fields. After every line, update it. Mark the lines that print.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The traps, one by one</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Trap</th><th>What to do</th></tr></thead><tbody>
+          <tr><td>Static variable changed through an object (<code>t2.count += 10</code>)</td><td>It changes the one shared variable. Every object shows the new value</td></tr>
+          <tr><td><code>t3 = t1</code></td><td>One object with two names. A change through either shows through both</td></tr>
+          <tr><td>Two classes, each with a <code>static int cnt</code></td><td>Two separate variables. A.cnt and B.cnt do not affect each other</td></tr>
+          <tr><td>Static code of a second class inside a constructor of the first</td><td>It runs the first time that class is touched, even in the middle of a constructor (Summer 2025 Q2)</td></tr>
+          <tr><td>Instance block and <code>this(...)</code></td><td>The block runs once per object, in the last constructor of the chain</td></tr>
+          <tr><td>A parent constructor that calls an overridden method</td><td>It runs the child's version before the child's fields are set, so they still hold 0 or null</td></tr>
+          <tr><td>A static method called through an object</td><td>Still the static method, and no object is needed</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>How the marks are given</h3>
+        <p>These questions are 6 to 8 marks and the marks follow the output lines. Write the output <b>one line per println</b>, in order, and show the values you worked out. A small slip in one number usually costs only that line, but a wrong order of lines costs several.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Static</b><p>Once per class, when it is first used. Before main for the main class.</p></div>
+      <div class="ls-card"><b>Per object</b><p>Initialisers and blocks in written order, then the constructor body.</p></div>
+      <div class="ls-card"><b>this(...)</b><p>Goes inwards first. Bodies finish from the inside out.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>A class has a static block and a constructor. You write new twice. How many times does each run?</summary><p>The static block once (the first time the class is used). The constructor twice.</p></details>
+      <details><summary>Where does an instance block run relative to the constructor body?</summary><p>Before it. Field initialisers and instance blocks run first, in the order written, then the constructor body.</p></details>
+      <details><summary>Constructor A() { this(6); ... } and A(int a) { ... }. new A() runs the instance block how many times?</summary><p>Once, before the body of A(int a). The block runs in the constructor that does not begin with this(...).</p></details>
+    </div>
+  </section>
+</article>

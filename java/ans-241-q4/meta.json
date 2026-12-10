@@ -1,0 +1,1 @@
+{ "title": "Spring 2024 Q4", "main": "MyTest", "show": ["MyTest.java"], "expect": "Total price = 809.0\n", "note": "setparameter is declared in the child classes, not in FoodItem, so a FoodItem reference needs a cast to call it. The given Fish.setparameter is used as printed." }

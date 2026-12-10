@@ -1,0 +1,1 @@
+{ "title": "A jagged array: three rows of different lengths", "main": "Jagged", "note": "new int[3][] makes only the outer array. Each row is its own array, so the rows can have different lengths." }

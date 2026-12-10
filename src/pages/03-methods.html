@@ -1,0 +1,125 @@
+<article class="page" id="pass-value" data-title="Parameter passing" data-group="Methods" hidden>
+  <header class="hero"><p class="eyebrow"><b>Methods</b> &middot; parameter passing by value, from your note</p><h1>Parameter passing</h1><p class="lede">Java always passes a copy. For an int the copy is the number. For an object the copy is the arrow, so the method and the caller share the object.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Three cases, three results</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>The method does</th><th>The caller sees</th><th>Why</th></tr></thead><tbody>
+          <tr><td><code>num1 = num2;</code> (an int parameter)</td><td>No change</td><td>The method changed its own copy of the number</td></tr>
+          <tr><td><code>test.score = 15;</code> (an object parameter)</td><td>The change</td><td>Both arrows reach the same object</td></tr>
+          <tr><td><code>p = new Counter(99);</code> (an object parameter)</td><td>No change</td><td>Only the method's copy of the arrow moved to a new object</td></tr>
+          <tr><td><code>a[0] = 5;</code> (an array parameter)</td><td>The change</td><td>An array is an object, so it is shared</td></tr>
+        </tbody></table></div></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The swap that fails</h3>
+<pre class="rf-code">static void swap(int num1, int num2) {
+    int temp = num1;  num1 = num2;  num2 = temp;   // swaps the copies
+}
+int a = 10, b = 20;
+swap(a, b);
+System.out.println(a + " " + b);   // 10 20</pre>
+        <p>This is the question the slides use to prove Java is pass by value. In C++ with <code>int&amp;</code> parameters the same code would swap the caller's variables. Java has no such thing.</p>
+        <p class="note"><b class="k">SAY IT PRECISELY</b>"Java passes everything by value. When an object is passed, the value copied is the reference, so the effect looks like pass by reference, but reassigning the parameter does not change the caller's variable."</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Tracing an object call</h3>
+        <p>Draw the caller's variable, an arrow, and the object. When the method is called, draw a <b>second variable</b> inside the method with a second arrow to the same object. A field change goes through either arrow. A reassignment moves only the second arrow.</p>
+        <p>The same idea explains the Summer 2026 trace: <code>promote(e2)</code> receives an arrow to e2's object, changes it, and returns the same arrow, so <code>e4</code> ends up as another name for that object.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Always</b><p>A copy is passed.</p></div>
+      <div class="ls-card"><b>Primitive</b><p>The copy is the number. Caller untouched.</p></div>
+      <div class="ls-card"><b>Object</b><p>The copy is the arrow. The object is shared, the arrow is not.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>Is Java pass by value or pass by reference?</summary><p>Pass by value. For objects the value is a reference, which is why changes to the object are visible to the caller.</p></details>
+      <details><summary>A method does p = new Counter(99); Does the caller's c change?</summary><p>No. Only the method's own copy of the reference moved.</p></details>
+      <details><summary>A method changes a[0] of an int[] parameter. Does the caller see it?</summary><p>Yes. The array is an object, so both the caller and the method are looking at the same one.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="varargs" data-title="Variable arguments" data-group="Methods" hidden>
+  <header class="hero"><p class="eyebrow"><b>Methods</b> &middot; variable argument, from your note</p><h1>Variable arguments (varargs)</h1><p class="lede">A short page. Three dots in the parameter list let a caller pass any number of values, even none, and inside the method they arrive as an array.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Syntax and use</h3>
+<pre class="rf-code">static void vaTest(int... v) {
+    System.out.println("Number of args: " + v.length);
+    for (int x : v) System.out.print(x + " ");
+}
+
+vaTest(10);          // 1 argument
+vaTest(1, 2, 3);     // 3 arguments
+vaTest();            // none: v.length is 0</pre>
+        <p>It was introduced in Java 5. Before it, you built an array yourself, <code>vaTest(new int[]{1, 2, 3})</code>, and that still works.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The two rules</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th>Declaration</th><th>OK?</th></tr></thead><tbody>
+          <tr><td><code>int doIt(int a, int b, double c, int... vals)</code></td><td>Yes: varargs last</td></tr>
+          <tr><td><code>int doIt(int a, int... vals, boolean stop)</code></td><td>No: varargs must be the last parameter</td></tr>
+          <tr><td><code>int doIt(int... vals, double... more)</code></td><td>No: only one varargs parameter</td></tr>
+        </tbody></table></div></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>int... v</b><p>Inside the method, v is an int[].</p></div>
+      <div class="ls-card"><b>Rules</b><p>Last parameter. Only one.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>What is the type of v inside vaTest(int... v)?</summary><p>int[], so v.length and a for-each loop work.</p></details>
+      <details><summary>Is vaTest() with no arguments legal?</summary><p>Yes. v is then an empty array of length 0.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="access" data-title="Packages and access modifiers" data-group="Methods" hidden>
+  <header class="hero"><p class="eyebrow"><b>Methods</b> &middot; access modifier, from your note</p><h1>Packages and access modifiers</h1><p class="lede">Four levels of visibility. Learn the chart from the right: public is everyone, protected adds subclasses elsewhere, no modifier is the package, private is the class.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Packages in brief</h3>
+        <ul><li><code>package uiu.cse;</code> as the first line of a file puts its classes in that package. Folders on disk match: <code>uiu/cse/Test.java</code>.</li><li>Two classes in the same package cannot share a name. In different packages they can.</li><li>A class from another package is used by its <b>full name</b> (<code>uiu.cse.Test</code>) or after an <b>import</b> (<code>import uiu.cse.Test;</code>, or <code>import uiu.cse.*;</code>). <code>java.lang</code> is imported automatically.</li><li>Three reasons for packages: organisation, avoiding name clashes, and protection (members visible only inside the package).</li></ul></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>The chart</h3>
+        <div class="scroll"><table class="ls-t wrap"><thead><tr><th></th><th>private</th><th>no modifier</th><th>protected</th><th>public</th></tr></thead><tbody>
+          <tr><td>Same class</td><td>Yes</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Same package, subclass</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Same package, not a subclass</td><td>No</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Different package, subclass</td><td>No</td><td>No</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Different package, not a subclass</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+        </tbody></table></div>
+        <p>A top-level class itself can only be <b>public</b> or have <b>no modifier</b>. A class with no modifier is not visible outside its package at all, so a class in another package cannot even extend it.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>How questions use it</h3>
+        <p>"Can DefaultChild in package test1 use name?" means: no modifier, different package, a subclass. Row 4, column 2: <b>No</b>. "Can ProtectedChild in test1 use name?" Row 4, column 3: <b>Yes</b>. Always find the row from where the code sits and the column from the modifier.</p>
+        <p>The link to <a href="#encapsulation">encapsulation</a>: fields go private, so code in other classes must use public getters and setters.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Order, narrow to wide</b><p>private, no modifier, protected, public.</p></div>
+      <div class="ls-card"><b>Protected</b><p>Package plus subclasses in other packages.</p></div>
+      <div class="ls-card"><b>No modifier</b><p>Package only. Not even a subclass elsewhere.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>A subclass in another package reads a field with no modifier. Allowed?</summary><p>No. No modifier means the same package only.</p></details>
+      <details><summary>The same subclass reads a protected field. Allowed?</summary><p>Yes. Protected is visible to subclasses even in other packages.</p></details>
+      <details><summary>Which modifier gives access inside the class and nowhere else?</summary><p>private.</p></details>
+    </div>
+  </section>
+</article>
+
+<article class="page" id="scope-gc" data-title="Scope, garbage, recursion" data-group="Methods" hidden>
+  <header class="hero"><p class="eyebrow"><b>Methods</b> &middot; in lecture deck 03, not on your note: read lightly</p><h1>Scope, garbage collection and recursion</h1><p class="lede">Three short ideas from the same deck. They are not in your list for the midterm, so learn the one-line version of each and move on.</p></header>
+  <section class="lesson">
+    <div class="ls-grid"><div class="ls-main">
+      <div class="beat"><span class="bn">1</span><div><h3>Scope</h3>
+        <p>A variable lives inside the braces where it is declared. A variable declared inside the <code>if</code> block cannot be used in the <code>else</code> block. Declare it before the <code>if</code> to use it in both.</p>
+        <p>Two variables can share a name when they are never alive together: a field and a local, two locals in different methods, two locals in separate blocks. But a local cannot be redeclared inside an inner block while the first is still in scope.</p></div></div>
+      <div class="beat"><span class="bn">2</span><div><h3>Garbage collection</h3>
+        <p>An object is <b>eligible for garbage collection</b> when no variable refers to it. It happens when its last reference is moved to another object, set to null, or goes out of scope at the end of a method. When it is actually freed is up to Java.</p></div></div>
+      <div class="beat"><span class="bn">3</span><div><h3>Recursion</h3>
+        <p>A method that calls itself needs a stop condition and a smaller call.</p>
+<pre class="rf-code">public static int factorial(int n) {
+    if (n &lt;= 0) return 1;           // stop
+    return n * factorial(n - 1);    // call itself
+}</pre>
+        <p>factorial(4) makes four stacked calls; the answer 24 is built on the way back: 4 x 3 x 2 x 1.</p></div></div>
+    </div><aside class="ls-side">
+      <div class="ls-card"><b>Scope</b><p>Inside the braces that declare it.</p></div>
+      <div class="ls-card"><b>Garbage</b><p>No reference left means eligible.</p></div>
+      <div class="ls-card"><b>Recursion</b><p>A stop condition, and a call with a smaller problem.</p></div>
+    </aside></div>
+    <div class="ls-check"><b class="k">Check yourself</b>
+      <details><summary>When is an object eligible for garbage collection?</summary><p>When no variable can reach it any more.</p></details>
+      <details><summary>What two parts must a recursive method have?</summary><p>A stop condition and a call to itself on a smaller problem.</p></details>
+    </div>
+  </section>
+</article>
